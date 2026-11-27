@@ -28,15 +28,19 @@
 
 ## 安装方式
 
-仓库已预构建自包含产物（`dist/host.js` 与 `dist/client.js`），无需配置 `allowBuilds` 即可直接从 GitHub 或本地目录安装：
+仓库已预构建自包含产物（`dist/host.js` 与 `dist/client.js`），无需配置 `allowBuilds`：
 
+### 1. DeepSeek Harness 桌面客户端（`DeepSeek Harness.app`）
+> 注意：桌面客户端使用的是独立的 `desktop` profile（与终端 `--profile web` 互不共用）。
+
+- **方式 A（界面添加）**：打开左侧「**插件**」页 → 点击右上角「**+ 添加插件**」→ 输入 `github:Payhon/dsh-appkernia-launch`（或本地目录路径）→ 安装后重启一次桌面客户端即可在左侧边栏看到 **AppKernia Launch**。
+- **方式 B（对话安装）**：直接在桌面端聊天框发送：`用 plugin_manager 安装插件 github:Payhon/dsh-appkernia-launch`，安装后重启客户端生效。
+
+### 2. DSH CLI 网页版（`dsh web`）
 ```bash
-# 从 GitHub 安装至指定 DSH profile
+# 安装至 CLI 的 web profile
 dsh plugin --profile web add github:Payhon/dsh-appkernia-launch
-
-# 或在本地克隆开发测试
-pnpm install
-pnpm test
+dsh web
 ```
 
 ## Agent 工具一览
