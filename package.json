@@ -1,0 +1,76 @@
+{
+  "name": "dsh-appkernia-launch",
+  "version": "0.3.0",
+  "description": "AppKernia Launch — DeepSeek Harness 移动端 App 全渠道上架工作台插件（支持 App Store、Google Play 及华为、小米、OPPO、vivo、荣耀、腾讯应用宝，内置包体解包、SQLite 资产库、AI 母版文案本地化、带壳海报合成与三层发布引擎）。",
+  "type": "module",
+  "main": "./dist/host.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./dist/host.js",
+    "./client": "./dist/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.5.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Payhon/dsh-appkernia-launch.git"
+  },
+  "homepage": "https://github.com/Payhon/dsh-appkernia-launch#readme",
+  "bugs": {
+    "url": "https://github.com/Payhon/dsh-appkernia-launch/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "appkernia",
+    "app-store",
+    "google-play",
+    "mobile-release",
+    "aso"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist-test/*.test.js",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "esbuild": "^0.25.10",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,17 @@
+# AppKernia Launch (dsh-appkernia-launch) — bundle patch
+# 同时挂载 Host 半片（SQLite 存储、包体解析、AI 文案/海报引擎、Agent 工具与审批门禁、鉴权 API）
+# 与 Browser 半片（package.json dsh.client 声明的可视化上架工作台）。
+- insert:
+    - id: appkernia-launch
+      name: 'dsh-appkernia-launch'
+      config:
+        dataDir: ''
+        binaryStorageMode: 'reference'
+        defaultLocales:
+          - 'zh-CN'
+          - 'en-US'
+        requireApprovalOnSubmit: true
+        exportRootDir: ''
+        imageGenBaseUrl: ''
+        imageGenModel: ''
+        imageGenApiKeyEnv: 'OPENAI_API_KEY'
